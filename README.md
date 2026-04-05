@@ -21,11 +21,24 @@ uv pip install feedparser
 
 ### 3. Add to OpenClaw
 
-Copy the skill directory to OpenClaw's skills folder:
+Run the setup script:
 
 ```bash
-cp -r skills/rss-reader /usr/local/lib/node_modules/openclaw/skills/
+bash setup.sh
 ```
+
+This creates a symlink from OpenClaw's skills directory to this project, allowing the skill to be used in OpenClaw.
+
+### 4. Persistence Note
+
+⚠️ **Important:** The symlink created by the setup script does **NOT** persist across container updates or restarts.
+
+After any OpenClaw container update, simply re-run:
+```bash
+bash /data/Projects/openclaw-rss-reader/setup.sh
+```
+
+The source files in `/data/Projects/openclaw-rss-reader/` are safe and persist across updates (mounted on the `/data` volume). Only the symlink needs to be recreated.
 
 Or configure OpenClaw to use a custom skills directory that includes this repo.
 
